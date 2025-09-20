@@ -1,0 +1,80 @@
+﻿@model IEnumerable<CollegeWiseStudentMultiple.Models.Student>
+
+@{
+    ViewData["Title"] = "Index";
+}
+<style>
+    .table tr th{
+        background-color:deepskyblue;
+    }
+</style>
+
+<h1>Students List</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary" >Create New</a>
+</p>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>
+                Sr.No
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Student_Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Student_Age)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Gender)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Mobile_No)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.College)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>@{
+            int i = 0;
+        }
+@foreach (var item in Model) {
+            i++;
+            <tr>
+                <td>@i</td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Student_Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Student_Age)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Gender)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Mobile_No)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.College.College_Name)
+            </td>
+            <td>
+                <a asp-action="Edit" class="btn btn-primary" asp-route-id="@item.Student_ID">Edit</a> |
+                    <a asp-action="Details" class="btn btn-info" asp-route-id="@item.Student_ID">Details</a> |
+                    <a asp-action="Delete" class="btn btn-danger" asp-route-id="@item.Student_ID">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+@section Scripts{
+    <script>
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+                @:toastr.success("@TempData["SuccessMessage"]")
+        }
+    </script>
+}

@@ -1,0 +1,57 @@
+﻿@model IEnumerable<CollegeWiseStudentMultiple.Models.College>
+
+@{
+    ViewData["Title"] = "Index";
+}
+<style>
+    .table tr th{
+        background-color:lightpink;
+    }
+</style>
+
+<h1>College List</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>
+                Sr.No
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.College_Name)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>@{
+            int i = 0;
+        }
+@foreach (var item in Model) {
+            i++;
+            <tr>
+                <td>@i</td>
+            <td>
+                @Html.DisplayFor(modelItem => item.College_Name)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.College_ID">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.College_ID">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.College_ID">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+@section Scripts{
+
+    <script>
+
+        @if(TempData["SuccessMessage"] != null)
+        {
+            @:toastr.success("@TempData["SuccessMessage"]")
+        }
+    </script>
+}
